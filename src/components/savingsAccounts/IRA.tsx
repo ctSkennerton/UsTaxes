@@ -4,7 +4,12 @@ import { useYearSelector, useYearDispatch } from 'ustaxes/redux/yearDispatch'
 import { FormProvider, useForm } from 'react-hook-form'
 import { usePager } from 'ustaxes/components/pager'
 import type { Ira, Person } from 'ustaxes/core/data'
-import { IraPlanType, IraPlanTypeTexts, PersonRole } from 'ustaxes/core/data'
+import {
+  createIraId,
+  IraPlanType,
+  IraPlanTypeTexts,
+  PersonRole
+} from 'ustaxes/core/data'
 
 import {
   Currency,
@@ -23,6 +28,7 @@ import { addIRA, editIRA, removeIRA } from 'ustaxes/redux/actions'
 import { intentionallyFloat } from 'ustaxes/core/util'
 
 interface IraUserInput {
+  id?: string
   payer: string
   personRole: PersonRole.PRIMARY | PersonRole.SPOUSE
   // fields about distributions from form 1099-R
@@ -122,13 +128,21 @@ export default function IRA(): ReactElement {
   const { navButtons, onAdvance } = usePager()
 
   const onSubmitAdd = (formData: IraUserInput): void => {
-    dispatch(addIRA(toIra(formData)))
+    dispatch(addIRA(toIra({ ...formData, id: createIraId() })))
   }
 
   const onSubmitEdit =
     (index: number) =>
     (formData: IraUserInput): void => {
-      dispatch(editIRA({ index, value: toIra(formData) }))
+      dispatch(
+        editIRA({
+          index,
+          value: toIra({
+            ...formData,
+            id: formData.id ?? ira[index].id ?? createIraId()
+          })
+        })
+      )
     }
 
   const hsaBlock = (

@@ -1,5 +1,5 @@
 {
-  "catalogNotes": "Two keys are new for Y2025 F1040.schedules() versus Y2024 res1: f1040s1a (Schedule 1-A) and f4547 (Form 4547). Nine keys (f1040sr, f4797, f4952, f4972, f5695, f8814, f8888, f8910, f8936) were already attachable in Y2024 but were missing from this catalog; they backfill bundled PDFs for insertFormDataToPdfs. Form 8910 uses irs-prior f8910--2022.pdf because www.irs.gov/pub/irs-pdf/f8910.pdf currently returns 404.",
+  "catalogNotes": "Two keys are new for Y2025 F1040.schedules() versus Y2024 res1: f1040s1a (Schedule 1-A) and f4547 (Form 4547). Nine keys (f1040sr, f4797, f4952, f4972, f5695, f8814, f8888, f8910, f8936) were already attachable in Y2024 but were missing from this catalog; they backfill bundled PDFs for insertFormDataToPdfs. Form 8910 uses irs-prior f8910--2022.pdf because www.irs.gov/pub/irs-pdf/f8910.pdf currently returns 404. Form 8606 uses irs-prior f8606--2025.pdf for the 2025 tax-year form.",
   "latest": {
     "irs": {
       "f1040": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
@@ -16,6 +16,7 @@
       "f1040sr": "https://www.irs.gov/pub/irs-pdf/f1040sr.pdf",
       "f1040sse": "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf",
       "f1040v": "https://www.irs.gov/pub/irs-pdf/f1040v.pdf",
+      "f8606": "https://www.irs.gov/pub/irs-prior/f8606--2025.pdf",
       "f4547": "https://www.irs.gov/pub/irs-pdf/f4547.pdf",
       "f4797": "https://www.irs.gov/pub/irs-pdf/f4797.pdf",
       "f4952": "https://www.irs.gov/pub/irs-pdf/f4952.pdf",

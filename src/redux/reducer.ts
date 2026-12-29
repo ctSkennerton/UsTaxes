@@ -393,6 +393,18 @@ const formReducer = (
         individualRetirementArrangements: newIra
       }
     }
+    case ActionName.SAVE_FORM_8606_INFO: {
+      const currentInfo = newState.form8606Info ?? []
+      return {
+        ...newState,
+        form8606Info: [
+          ...currentInfo.filter(
+            (info) => info.personRole !== action.formData.personRole
+          ),
+          action.formData
+        ]
+      }
+    }
     case ActionName.ADD_CREDIT: {
       return {
         ...newState,

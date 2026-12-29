@@ -62,6 +62,7 @@ import F6251 from './F6251'
 import F4137 from './F4137'
 import F8919 from './F8919'
 import F5329 from './F5329'
+import F8606 from './F8606'
 import type F8853 from './F8853'
 import type F8582 from './F8582'
 import type { Field, FillInstructions } from 'ustaxes/core/pdfFiller'
@@ -103,6 +104,8 @@ export default class F1040 extends F1040Base {
   f4952?: F4952
   f8839?: F8839
   f5329: F5329
+  f8606: F8606
+  f8606Spouse?: F8606
   f4972?: F4972
   f5695?: F5695
   f6251: F6251
@@ -157,6 +160,13 @@ export default class F1040 extends F1040Base {
 
     this.f2441 = new F2441(this)
     this.f5329 = new F5329(this)
+    this.f8606 = new F8606(this, this.info.taxPayer.primaryPerson)
+    if (
+      this.info.taxPayer.filingStatus === FilingStatus.MFJ &&
+      this.info.taxPayer.spouse
+    ) {
+      this.f8606Spouse = new F8606(this, this.info.taxPayer.spouse)
+    }
     this.f8919 = new F8919(this)
     this.f8962 = new F8962(this)
     this.f6251 = new F6251(this)
@@ -285,6 +295,8 @@ export default class F1040 extends F1040Base {
       this.f4972,
       this.f8839,
       this.f5329,
+      this.f8606,
+      this.f8606Spouse,
       this.f5695,
       this.f6251,
       this.f8814,
@@ -414,10 +426,29 @@ export default class F1040 extends F1040Base {
     )
 
   totalTaxableFromIra = (): number =>
-    this.info.individualRetirementArrangements.reduce(
-      (r, i) => r + i.taxableAmount,
-      0
-    )
+    (() => {
+      const iras = this.info.individualRetirementArrangements
+      const forms = [this.f8606, this.f8606Spouse].filter(
+        (form): form is F8606 => form !== undefined && form.isNeeded()
+      )
+      const linkedIds = new Set(forms.flatMap((form) => form.linkedIraIds()))
+      const linkedTaxable = iras
+        .filter((ira) => linkedIds.has(ira.id ?? ''))
+        .reduce((sum, ira) => sum + ira.taxableAmount, 0)
+      const baseTaxable = iras.reduce((sum, ira) => sum + ira.taxableAmount, 0)
+      return forms.length === 0
+        ? baseTaxable
+        : baseTaxable -
+            linkedTaxable +
+            forms.reduce(
+              (sum, form) =>
+                sum +
+                (form.taxableTraditionalDistribution() ?? 0) +
+                (form.taxableRothConversion() ?? 0) +
+                (form.taxableRothDistribution() ?? 0),
+              0
+            )
+    })()
 
   totalGrossDistributionsFrom1099R = (planType: PlanType1099): number =>
     this.f1099rs()

@@ -39,9 +39,7 @@ export function LabeledInput<TFormValues extends FieldValues>(
     formState: { errors }
   } = useFormContext<TFormValues>()
 
-  const error: FieldError | undefined = get(errors, name, undefined) as
-    | FieldError
-    | undefined
+  const error: FieldError | undefined = get(errors, name, undefined) 
 
   const errorMessage: string | undefined = (() => {
     if (error?.message !== undefined && error.message !== '') {

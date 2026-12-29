@@ -364,6 +364,8 @@ export const iraPlanNames: IraPlanName[] = enumKeys(IraPlanType)
 // ]
 
 export interface Ira {
+  /** Stable identifier used to link this account to Form 8606 inputs. */
+  id?: string
   payer: string
   personRole: PersonRole.PRIMARY | PersonRole.SPOUSE
   // fields about distributions from form 1099-R
@@ -387,6 +389,34 @@ export interface Ira {
    * disability, death, first home purchase, higher education expenses, etc.).
    */
   earlyWithdrawalAmount?: number
+}
+
+export const createIraId = (): string =>
+  `ira-${Date.now()}-${Math.random().toString(36).slice(2)}`
+
+/** Per-person amounts and linked IRA accounts used to prepare Form 8606. */
+export interface IraConversionLink {
+  id: string
+  traditionalIraIds: string[]
+  rothIraId: string
+}
+
+export interface Form8606Info {
+  personRole: PersonRole.PRIMARY | PersonRole.SPOUSE
+  iraLinks: IraConversionLink[]
+  nondeductibleContributions: number
+  nondeductibleContributionsManuallyEdited?: boolean
+  priorYearBasis: number
+  contributionsMadeNextYear: number
+  traditionalIraValue: number
+  traditionalIraDistributions: number
+  traditionalIraDistributionsManuallyEdited?: boolean
+  rothIraBasis: number
+  rothIraNonqualifiedDistribution: number
+  rothIraFirstHomeExpenses: number
+  rothIraConversionBasis: number
+  rothIraQualifiedDisasterDistribution: number
+  traditionalIraQualifiedDisasterDistribution: number
 }
 
 export enum FilingStatus {
@@ -1118,6 +1148,7 @@ export interface Information<D = Date> {
   stateResidencies: StateResidency[]
   healthSavingsAccounts: HealthSavingsAccount<D>[]
   individualRetirementArrangements: Ira[]
+  form8606Info?: Form8606Info[]
   selfEmployedIncome?: SelfEmployedIncome[]
   obbbDeductions?: ObbbDeductions
   /** Additional earned income lines (F1040 lines 1b–1h). */

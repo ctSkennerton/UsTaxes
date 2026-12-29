@@ -23,7 +23,8 @@ import type {
   HealthSavingsAccountDateString,
   InformationDateString,
   Credit,
-  EditCreditAction
+  EditCreditAction,
+  Form8606Info
 } from 'ustaxes/core/data'
 
 import type {
@@ -81,6 +82,7 @@ export enum ActionName {
   ADD_IRA = 'ADD_IRA',
   EDIT_IRA = 'EDIT_IRA',
   REMOVE_IRA = 'REMOVE_IRA',
+  SAVE_FORM_8606_INFO = 'SAVE_FORM_8606_INFO',
   ADD_ASSET = 'ASSETS/ADD',
   ADD_ASSETS = 'ASSETS/ADD_MANY',
   EDIT_ASSET = 'ASSETS/EDIT',
@@ -156,6 +158,10 @@ type SetActiveYear = Save<typeof ActionName.SET_ACTIVE_YEAR, TaxYear>
 type AddIRA = Save<typeof ActionName.ADD_IRA, Ira>
 type EditIRA = Save<typeof ActionName.EDIT_IRA, EditIraAction>
 type RemoveIRA = Save<typeof ActionName.REMOVE_IRA, number>
+type SaveForm8606Info = Save<
+  typeof ActionName.SAVE_FORM_8606_INFO,
+  Form8606Info
+>
 type AddAsset = Save<typeof ActionName.ADD_ASSET, Asset<Date>>
 type AddAssets = Save<typeof ActionName.ADD_ASSETS, Asset<Date>[]>
 type EditAsset = Save<typeof ActionName.EDIT_ASSET, EditAssetAction>
@@ -216,6 +222,7 @@ export type Actions =
   | AddIRA
   | EditIRA
   | RemoveIRA
+  | SaveForm8606Info
   | AddAsset
   | AddAssets
   | EditAsset
@@ -464,6 +471,10 @@ export const editIRA: ActionCreator<EditIraAction> = makeActionCreator(
 export const removeIRA: ActionCreator<number> = makeActionCreator(
   ActionName.REMOVE_IRA,
   indexValidator
+)
+
+export const saveForm8606Info: ActionCreator<Form8606Info> = makeActionCreator(
+  ActionName.SAVE_FORM_8606_INFO
 )
 
 export const addAsset: ActionCreator<Asset<Date>> = makeActionCreator(

@@ -22,7 +22,8 @@ const Urls = {
   },
   savingsAccounts: {
     healthSavingsAccounts: '/savingsaccounts/hsa',
-    ira: '/savingsaccounts/ira'
+    ira: '/savingsaccounts/ira',
+    rothConversions: '/savingsaccounts/rothconversions'
   },
   deductions: {
     f1098es: '/deductions/studentloaninterest',

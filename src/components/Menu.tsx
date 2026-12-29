@@ -37,6 +37,7 @@ import Urls from 'ustaxes/data/urls'
 import { isMobileOnly as isMobile } from 'react-device-detect'
 import HealthSavingsAccounts from './savingsAccounts/healthSavingsAccounts'
 import IRA from './savingsAccounts/IRA'
+import RothConversions from './savingsAccounts/rothConversion'
 import OtherInvestments from './income/OtherInvestments'
 import { StockOptions } from './income/StockOptions'
 import { PartnershipIncome } from './income/PartnershipIncome'
@@ -179,6 +180,18 @@ export const drawerSections: Section[] = [
 ]
 
 const yearSpecificPages: Partial<{ [k in TaxYear]: Section[] }> = {
+  Y2025: [
+    {
+      title: 'Tax Year 2025',
+      items: [
+        item(
+          'Roth Conversions / Backdoor Roth IRA',
+          Urls.savingsAccounts.rothConversions,
+          <RothConversions />
+        )
+      ]
+    }
+  ],
   Y2021: [
     {
       title: 'Tax Year 2021',
